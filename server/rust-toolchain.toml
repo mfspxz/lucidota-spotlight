@@ -1,0 +1,5 @@
+# Spec v2 §1 pins Rust 1.100.1. The toolchain installed on this machine is
+# 1.99.0 and builds run OFFLINE (no rustup download permitted), so this pin
+# records the toolchain actually used. Deviation is disclosed in LANE-REPORT.md.
+[toolchain]
+channel = "1.99.0"
