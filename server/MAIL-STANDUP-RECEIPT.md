@@ -82,3 +82,10 @@ CANNOT (yet):
 The recorded endgame for full send/receive mail is a self-hosted Stalwart
 server (see DECISIONS.md); this Cloudflare standup is the free, working
 inbound store until then.
+
+## Addendum — 2026-12-09, operator order
+admin@cutecity.cc and zack@cutecity.cc rules moved from forwarding to
+maroonedpilot@gmail.com to the `spotlight-mail` Worker (actions verified by
+read-back; rules renamed accordingly). No rule on the zone forwards to Gmail
+anymore. (A pre-existing `info@` rule points at a separate estate worker,
+`cutecity-email-forwarder` — untouched, not part of this standup.)
