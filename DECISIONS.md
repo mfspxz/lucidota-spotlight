@@ -1,0 +1,55 @@
+# Spotlight — Decisions Record
+
+Why each choice, against its best-of-class rival, for this mission. Started 2026-12-08.
+Full FOSS research: ~/workspace/research_notes/spotlight-foss-repin-20261209-0629/report.md
+Full stack spec: ~/workspace/spotlight-stack/SPEC-V2.md
+
+## The inference order (operator, 2026-12-08)
+"Cloudflare 402x calls for inference. Wire that." — read as: Cloudflare Workers AI
+is the inference route. The "402x" fragment is READ-NOT-CONFIRMED; no product was
+invented for it. Workers AI is proprietary hosting of open weights (not FOSS);
+it is pinned because the operator ordered it, and the seam keeps a self-hosted
+vLLM route available.
+
+## FOSS re-pin verdicts (research, 2026-12-08/09)
+
+| Slot | Pin | Rival | Why ours wins here |
+|---|---|---|---|
+| Auth (fallback) | Logto (MPL-2.0) | Keycloak / Firebase | Only FOSS candidate with native first-class phone/OTP sign-in; Keycloak SMS needs a custom SPI; Firebase phone needs Blaze. (Primary identity is DID — see signup decision.) |
+| Push | FCM / APNs (proprietary — GENUINELY WINS) | ntfy / Gotify / UnifiedPush | FOSS push cannot wake iOS reliably; ntfy iOS instant needs routing through ntfy.sh's credentials and notifies the ntfy app. ntfy kept as redundant operator alerting only. |
+| Maps | MapLibre GL JS (BSD-3) + Protomaps PMTiles + self-hosted Photon | Google Maps Platform | One metro: a Vancouver PMTiles extract costs cents; Google is $7/1k loads after 10k free. OSM attribution (ODbL) required and shown. |
+| Error tracking | GlitchTip (MIT) | Sentry (FSL-1.1, not FOSS) | Sentry-SDK compatible (DSN swap), 512MB RAM vs Sentry self-host's 16GB + 53 services. Gaps: no session replay, basic performance. |
+| Inference | Cloudflare Workers AI (operator order) | Self-hosted vLLM (Apache-2.0) | Frontier open models (DeepSeek V4 Pro, GLM-5.3, Kimi K2.6) with no GPU to run; self-host is viable only at 8–32B. CONDITIONAL: frontier capped 20 RPM/account, capacity queues exist, TTFT under load UNVERIFIED — live loop uses a fast mid-tier model, load test owed. |
+| Transactional email | Postal (MIT) + reputable relay, or SendGrid | SendGrid $19.95/mo | FOSS software + SES-class relay (~$0.10/1k) beats self-delivering from a cold VPS IP. Deliverability, not licence, is the real cost. |
+| PWA hosting | Self-host static + Cloudflare CDN | Firebase Hosting / FOSS PaaS | The PWA is static files; a PaaS is machinery without a job. Coolify/Dokku only if dynamic services want git-push ergonomics. |
+| Analytics | Umami (MIT) | Plausible CE (AGPL, deliberately hobbled) / Matomo (heavyweight) | Cookieless, Node+Postgres, full-featured FOSS. |
+| Git | Forgejo (GPL-3.0-or-later) — honest split | GitHub Free | Functionally lossless for a tiny team; real losses: Actions marketplace, Dependabot/Copilot; mitigate with an off-box mirror. GitHub is the one incumbent that costs $0 if the law is ever relaxed. |
+| Business email | Google Workspace (proprietary — GENUINELY WINS) | Mailcow / iRedMail | ~$7/user/mo vs a 6–8GB VPS + cold-IP deliverability fight against post-2024 Gmail/Yahoo sender rules. Revisit at dozens of seats. |
+
+## Signup (operator, 2026-12-08; research 2026-12-09)
+One button. Research (~/workspace/research_notes/one-button-did-signup-20261209-0630/report.md)
+settles the shape: the press itself is DEVICE TIER — on-device keypair, did:key
+(primary) / did:jwk, synced passkey as second authenticator — in, in seconds,
+no form/email/password. Personhood and 18+ are STEP-UP attestations bound to
+the DID, never gates on the first press, because every strong version needs
+prior enrolment (Orb, NFC passport, gov wallet), a native app, or a vendor
+selfie flow — and a crisis button that waits on an Orb trip is a crisis button
+that fails. Step-up ladder: Selfie Check (seconds, medium) → Passport NFC
+(one-per-document) → World Identity Check minimum_age (the only World 18+
+path) → Orb Proof of Human (strongest; no Canadian Orb location confirmable —
+treated as unavailable in Canada). World ID is 4.0 (Apr 2026): IDKit 4.x,
+one-time-use nullifiers (stored; replay rejected), session_id is the link.
+Neither Apple Declared Age Range nor Google Play Age Signals is callable from
+a PWA, and Google's returns null where not legally required (the modal
+Canadian case) — age arrives via attestation, not OS APIs. Selective
+disclosure: SD-JWT VC; BBS is pre-standard. Recovery: synced passkey
+authorises a new device key (old key revoked) — every production pattern
+bottoms out in a platform account, guardian, stored secret, or biometric
+re-check; there is no fourth option, and did:key loss without the passkey
+is permanent by construction.
+
+## Standing pins from SPEC v2 (unchanged by the re-pin)
+Rust/axum monolith · Postgres 18 + PostGIS · str0m WebRTC · FreeSWITCH + VoIP.ms
+trunk · faster-whisper STT · Kokoro TTS (Piper rejected on licence) · Uptime Kuma ·
+Prometheus/Grafana/Loki · primary region northamerica-northeast2 (Toronto),
+DR northamerica-northeast1 (Montréal).
