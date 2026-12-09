@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#160a1e">
+<title>Spotlight — Your corner, on speed dial</title>
+<meta name="description" content="One press gets a person on your side. Community first, then the world, then an AI teammate who says what it is.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the main part</a>
+
+<header class="topbar">
+  <a class="wordmark" href="#/sos" aria-label="Spotlight, back to the button">SPOTLIGHT</a>
+  <nav class="topnav" aria-label="Sections">
+    <a href="#/responder">On call</a>
+    <a href="#/admin">Board</a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- ============ 0 · SIGNUP — ONE BUTTON ============ -->
+<section class="screen" id="s-signup" data-screen="signup" aria-labelledby="h-signup" hidden>
+  <h1 id="h-signup">One button. That is the whole form.</h1>
+  <p class="kicker">No email. No password. No name. A key is born on this phone, and it stays on this phone.</p>
+  <button class="sos" id="btn-signup" type="button">
+    <span class="sos-label">MAKE MY KEY</span>
+    <span class="sos-sub">One press. Then the button is yours.</span>
+  </button>
+  <ol class="signup-steps" id="signup-steps" aria-live="polite">
+    <li id="step-did" data-state="waiting"><span class="tier-dot" aria-hidden="true"></span> A key made here, on this device. It never leaves it.</li>
+    <li id="step-age" data-state="waiting"><span class="tier-dot" aria-hidden="true"></span> A grown-up check that keeps a yes, not a birthdate.</li>
+    <li id="step-human" data-state="waiting"><span class="tier-dot" aria-hidden="true"></span> One human, one key. Proven like a bouncer would, without keeping your face.</li>
+  </ol>
+  <div id="age-sheet" class="sheet" hidden>
+    <h2>The grown-up check</h2>
+    <p>This service walks into adult rooms. So: are you 18 or older? The answer becomes a yes or a no on this device. Your birthdate is never asked, never stored, never sent.</p>
+    <button class="btn btn-pop" id="btn-age-yes" type="button">I am 18 or older</button>
+    <button class="btn btn-ghost" id="btn-age-no" type="button">Not yet</button>
+    <p class="pin-error" id="age-no-note" role="alert" hidden>Then this door is not yours yet. If somebody is hurting you, that is a 911 moment, or call or text 988. Both numbers are at the bottom of every screen here, including this one.</p>
+  </div>
+  <div id="human-sheet" class="sheet" hidden>
+    <h2>One human, one key</h2>
+    <p>A personhood check, the World ID shape: a scan proves a living human stood here once. It does not keep your name, your face, or your papers. It keeps a receipt that says: a person, once, not a script.</p>
+    <button class="btn btn-pop" id="btn-human" type="button">Prove I am a person</button>
+    <p class="fineprint">In this demonstration the scan is acted out on the device. The shape is the real shape: prove, keep the receipt, throw the evidence away.</p>
+  </div>
+  <p class="signup-done" id="signup-done" role="status" hidden>Your key lives on this device now. Losing the phone loses the key, like a house key. That is the point.</p>
+</section>
+
+<!-- ============ 1 · READY / SOS ============ -->
+<section class="screen" id="s-sos" data-screen="sos" aria-labelledby="h-sos">
+  <h1 id="h-sos" class="sr-only">Get my person</h1>
+  <p class="kicker">Your corner, on speed dial.</p>
+  <button class="sos" id="btn-sos" type="button">
+    <span class="sos-label">GET MY PERSON</span>
+    <span class="sos-sub">One press. No explaining first.</span>
+  </button>
+  <p class="mapline" id="mapline">We can see the map. You just stay with us.</p>
+
+  <div class="plan-card">
+    <h2>Your plan, already written</h2>
+    <ul>
+      <li>Your cancel PIN is <strong>4821</strong>. Only you can stop a call for help once it starts.</li>
+      <li>Your word at the door: <strong>porch</strong>. Your person says <strong>lantern</strong> first.</li>
+      <li>Trusted contact: <strong>Rae</strong> gets the live link when you say share.</li>
+    </ul>
+    <p><a href="#/limits">What we have to pass on, in plain words</a> — read it before you ever need the button.</p>
+  </div>
+
+  <p class="quiet-links">
+    <a href="#/criedwolf">How belief works here</a> ·
+    <a href="#/responder">I am the person who shows up</a>
+  </p>
+</section>
+
+<!-- ============ 1b · DUTY-TO-REPORT LIMITS ============ -->
+<section class="screen" id="s-limits" data-screen="limits" aria-labelledby="h-limits" hidden>
+  <h1 id="h-limits">What we have to pass on</h1>
+  <p>Spotlight is not health care. No therapist-patient relationship is created here, and this is not a substitute for professional mental-health care. Our people advocate, witness, coach, and accompany. That is the whole job, and it is a real one.</p>
+  <p>Three things our people cannot keep inside the room:</p>
+  <ul class="plain-list">
+    <li><strong>Imminent harm.</strong> If someone is about to be seriously hurt, our person may engage emergency services.</li>
+    <li><strong>A child being harmed or neglected.</strong> In British Columbia, anyone who believes a child under 19 needs protection has a legal duty to report it. Our people are anyone.</li>
+    <li><strong>A court order.</strong> If a judge asks, the record answers.</li>
+  </ul>
+  <p>Everything else stays in your record, and your record belongs to you.</p>
+  <p><a class="btn btn-ghost" href="#/sos">Back to the button</a></p>
+</section>
+
+<!-- ============ 2 · DISPATCH ============ -->
+<section class="screen" id="s-dispatch" data-screen="dispatch" aria-labelledby="h-dispatch" hidden>
+  <h1 id="h-dispatch">Finding your person</h1>
+  <p class="dispatch-status" id="dispatch-status" role="status" aria-live="polite">Looking close.</p>
+
+  <ol class="ladder" id="ladder">
+    <li class="tier" id="tier-1" data-state="active">
+      <span class="tier-dot" aria-hidden="true"></span>
+      <div>
+        <h2>First we look close.</h2>
+        <p>Someone near you, in your community, who can actually show up.</p>
+      </div>
+    </li>
+    <li class="tier" id="tier-2" data-state="waiting">
+      <span class="tier-dot" aria-hidden="true"></span>
+      <div>
+        <h2>Nobody close enough? We widen the map.</h2>
+        <p>A human, somewhere awake, gets on the line.</p>
+      </div>
+    </li>
+    <li class="tier" id="tier-3" data-state="waiting">
+      <span class="tier-dot" aria-hidden="true"></span>
+      <div>
+        <h2>No human free yet?</h2>
+        <p>The AI teammate answers, says what it is, and keeps calling humans until one takes over.</p>
+      </div>
+    </li>
+  </ol>
+
+  <div class="mapbox">
+    <svg id="dispatch-map" viewBox="0 0 320 180" role="img" aria-label="A simple map drawing: your street, and the circle widening around you as we look for your person."></svg>
+    <p class="map-caption" id="map-caption">Your street. The circle is us, looking.</p>
+  </div>
+
+  <div class="cancel-zone">
+    <p>Pressed it by accident, or the room just changed?</p>
+    <button class="btn btn-ghost" id="btn-cancel-open" type="button">Cancel this call for help</button>
+    <div id="cancel-panel" hidden>
+      <p id="cancel-count">You have <strong>10</strong> seconds, and then it takes your PIN.</p>
+      <label for="pin-input">Your cancel PIN</label>
+      <input id="pin-input" inputmode="numeric" autocomplete="off" maxlength="4" pattern="[0-9]*" aria-describedby="pin-hint">
+      <p id="pin-hint">The PIN from your plan on the first screen.</p>
+      <button class="btn btn-danger" id="btn-cancel-confirm" type="button">Stop it</button>
+      <p class="pin-error" id="pin-error" role="alert" hidden>That is not your PIN. The call for help is still running.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3 · MATCH ============ -->
+<section class="screen" id="s-match" data-screen="match" aria-labelledby="h-match" hidden>
+  <h1 id="h-match" class="sr-only">Your person</h1>
+
+  <article class="match-card" id="card-onsite">
+    <img src="img/mara.webp" alt="Portrait of Mara J., smiling, dark curly hair, gold hoop earrings, black jacket." width="640" height="800">
+    <div class="match-body">
+      <h2 class="match-name">Mara J.</h2>
+      <p class="match-cred">Advocate. Doorstep-tested.</p>
+      <p class="match-meta">0.8 km away. Coat already on.</p>
+      <p class="match-line">She has the hallway. You keep your voice.</p>
+      <button class="btn btn-pop" id="btn-accept-onsite" type="button">Bring Mara in</button>
+    </div>
+  </article>
+
+  <article class="match-card" id="card-remote" hidden>
+    <img src="img/devon.webp" alt="Devon R. on a city street at night, phone to his ear, coat open, waving as he walks toward you." width="640" height="800">
+    <div class="match-body">
+      <h2 class="match-name">Devon R.</h2>
+      <p class="match-cred">On the line from two time zones away.</p>
+      <p class="match-line">Good with landlords, cops, forms, and men who talk over women in kitchens.</p>
+      <p class="match-line">He talks. You breathe. Nothing gets signed unless you say so.</p>
+      <button class="btn btn-pop" id="btn-accept-remote" type="button">Bring Devon in</button>
+    </div>
+  </article>
+</section>
+
+<!-- ============ 5 · AI TEAMMATE ============ -->
+<section class="screen screen-dark" id="s-ai" data-screen="ai" aria-labelledby="h-ai" hidden>
+  <h1 id="h-ai">No human free yet. So you get me, honestly.</h1>
+  <div class="ai-card">
+    <p class="ai-name">The AI teammate</p>
+    <p>I am not a person. I cannot come to your door, and I am not a therapist, a lawyer, or a witness a court would call. No AI is approved as treatment, and I will not pretend otherwise.</p>
+    <p>What I can do: stay on this line, talk out loud so the room hears you are not alone, write everything down with the time on it, and keep calling humans until one takes over. The second one does, I hand over and step back.</p>
+    <p class="ai-status" role="status" aria-live="polite" id="ai-status">Still calling humans. Stay here.</p>
+    <div class="ai-actions">
+      <button class="btn btn-pop" id="btn-ai-talk" type="button">Talk with the AI teammate</button>
+      <button class="btn btn-ghost-light" id="btn-ai-text" type="button">Text instead</button>
+    </div>
+    <div class="ai-log" id="ai-log" aria-live="polite" aria-label="What the AI teammate is doing"></div>
+    <button class="btn btn-danger" id="btn-ai-end" type="button">End this and go back</button>
+  </div>
+</section>
+
+<!-- ============ 4 · LIVE SESSION ============ -->
+<section class="screen screen-dark" id="s-live" data-screen="live" aria-labelledby="h-live" hidden>
+  <h1 id="h-live" class="live-top"><span id="live-status">Mara is here.</span></h1>
+  <p class="live-clock"><span id="live-timer">00:00</span> · <span id="live-where">on the line</span></p>
+  <p class="witness-line">This is being written down, with the time on it.</p>
+  <p class="rec-line" id="rec-line">Recording is on. It belongs to your record, not their version.</p>
+
+  <div class="mode-grid" role="group" aria-label="How your person works this call">
+    <button class="btn mode" type="button" data-mode="speak">Let them speak for me</button>
+    <button class="btn mode" type="button" data-mode="coach">Coach me, I will talk</button>
+    <button class="btn mode" type="button" data-mode="witness">Stay quiet, just witness</button>
+    <button class="btn mode" type="button" data-mode="listen">Listen silently</button>
+  </div>
+  <p class="mode-note" id="mode-note" role="status" aria-live="polite"></p>
+
+  <div class="arrival-check" id="arrival-check" hidden>
+    <h2>Your person is at the door</h2>
+    <p>When your person gets there, they will say the word first: <strong>lantern</strong>.<br>
+    Your word back: <strong>porch</strong>.<br>
+    No match, no door. Simple as that.</p>
+    <label for="arrival-input">Type the word you said back</label>
+    <input id="arrival-input" autocomplete="off" autocapitalize="none">
+    <button class="btn btn-pop" id="btn-arrival" type="button">That is my person</button>
+    <p class="pin-error" id="arrival-error" role="alert" hidden>Not the word. The door stays closed until it matches.</p>
+  </div>
+
+  <div class="toolkit" aria-label="Safety toolkit">
+    <h2 class="sr-only">Safety toolkit</h2>
+    <button class="btn tool" id="btn-text-open" type="button">Text instead</button>
+    <button class="btn tool" id="btn-share" type="button">Share this live</button>
+    <button class="btn tool" id="btn-rec" type="button" aria-pressed="true">Recording: on</button>
+    <a class="btn tool tool-911" href="tel:911">Call 911</a>
+  </div>
+  <p class="share-note" id="share-note" role="status" aria-live="polite"></p>
+
+  <div class="text-channel" id="text-channel" hidden>
+    <h2>Text is fine. Short is fine. One letter is fine.</h2>
+    <div class="quick-sends" role="group" aria-label="Quick sends">
+      <button class="chip" type="button">come now</button>
+      <button class="chip" type="button">stay on</button>
+      <button class="chip" type="button">talk for me</button>
+      <button class="chip" type="button">he is at the door</button>
+      <button class="chip" type="button">do not hang up</button>
+      <button class="chip" type="button">call 911 for me</button>
+      <button class="chip" type="button">I can only type</button>
+    </div>
+    <label for="text-input">Your message</label>
+    <div class="text-row">
+      <input id="text-input" placeholder="Type anything. Even “idk”. We will work with “idk”." autocomplete="off">
+      <button class="btn btn-pop" id="btn-text-send" type="button">Send</button>
+    </div>
+  </div>
+
+  <div class="log-wrap">
+    <h2>Witness log</h2>
+    <ol class="log" id="witness-log" aria-live="polite" aria-label="Witness log, newest at the bottom"></ol>
+    <button class="btn btn-ghost-light" id="btn-download" type="button">Download the witness log</button>
+  </div>
+
+  <button class="btn btn-danger" id="btn-end" type="button">End the call</button>
+</section>
+
+<!-- ============ 6 · END OF CALL ============ -->
+<section class="screen" id="s-end" data-screen="end" aria-labelledby="h-end" hidden>
+  <h1 id="h-end">The room is yours again. Here is what happens next.</h1>
+  <img class="hero-img" src="img/victory.webp" alt="A young woman laughing with relief, eyes wet, the bad ten minutes behind her." width="640" height="800">
+  <ul class="plan-list" id="plan-list">
+    <li id="plan-stay">Mara stays available until <span id="plan-stay-time">later tonight</span> if the landlord comes back.</li>
+    <li>The witness record is saved. You can download it, send it, or leave it with us.</li>
+    <li id="plan-checkin">Devon checks in tomorrow at 10:00. One text. A thumbs-up answers it.</li>
+    <li>If tonight goes sideways again, press the same button. Your record opens where it left off.</li>
+  </ul>
+  <p class="closing-line">You did the hard part out loud. Rest is paperwork, and paperwork is our love language.</p>
+  <p>
+    <button class="btn btn-ghost" id="btn-download-2" type="button">Download the witness log</button>
+    <a class="btn btn-pop" href="#/pay">Settle up, your way</a>
+  </p>
+</section>
+
+<!-- ============ 7 · PAY WHAT YOU COULD ============ -->
+<section class="screen" id="s-pay" data-screen="pay" aria-labelledby="h-pay" hidden>
+  <h1 id="h-pay">That help was real. Real costs money. Pay what you could.</h1>
+  <img class="hero-img" src="img/two-of-us.webp" alt="Two friends laughing together under city lights, one still wiping her eyes." width="640" height="800">
+  <p>Nobody checked your wallet before we came. Nobody is checking it now.</p>
+  <p>If you can cover the whole cost, beautiful. If you can cover part of it, also beautiful. If tonight the answer is zero, press zero and go drink some water. The service stays the service.</p>
+  <p>People who can pay more do. Funders cover some of the rest. That is the whole machine, out in the open.</p>
+  <div class="pay-grid" role="group" aria-label="Pay what you could">
+    <button class="btn pay-opt" type="button" data-pay="full">Pay the full cost</button>
+    <button class="btn pay-opt" type="button" data-pay="part">Pay part of it</button>
+    <button class="btn pay-opt" type="button" data-pay="zero">Pay zero tonight</button>
+    <button class="btn pay-opt" type="button" data-pay="monthly">Set a monthly backstop</button>
+  </div>
+  <p class="receipt-line" id="receipt-line" role="status" aria-live="polite" hidden>Paid what you could. Served what you needed. Square.</p>
+  <p><a href="#/sos">Back to the button</a></p>
+</section>
+
+<!-- ============ 8 · CRIED WOLF ============ -->
+<section class="screen" id="s-criedwolf" data-screen="criedwolf" aria-labelledby="h-cw" hidden>
+  <h1 id="h-cw">We believe you first. We sort it out later.</h1>
+  <p>If you press the button, we come. We do not cross-examine a person mid-storm.</p>
+  <p>Afterwards, if a pattern looks off, we will talk with you like adults. Maybe you were scared and the facts were fuzzy. That happens; fear is a bad stenographer. Maybe somebody is using Spotlight to make noise, win an argument, or send a person to a door that did not need a person. That gets a conversation, then a cooling-off period if it keeps happening.</p>
+  <p>What it never gets: a fine for being wrong while frightened.</p>
+  <p>What it also never gets: a free pass to use real humans as props.</p>
+  <p class="closing-line">Belief is the door policy. Honesty is how you stay in the club.</p>
+  <p><a class="btn btn-ghost" href="#/sos">Back to the button</a></p>
+</section>
+
+<!-- ============ 9 · RESPONDER: ON CALL ============ -->
+<section class="screen" id="s-responder" data-screen="responder" aria-labelledby="h-resp" hidden>
+  <h1 id="h-resp">Your corner needs people in it</h1>
+  <p class="persona-line">First ten seconds, you say your name and take a side, out loud. You leave people taller than you found them, even if their knees have not got the memo yet.</p>
+  <div class="oncall-card">
+    <p class="oncall-state" id="oncall-state" role="status" aria-live="polite">You are off call. The map is not watching you.</p>
+    <button class="btn btn-pop big" id="btn-oncall" type="button" aria-pressed="false">Go on call</button>
+    <fieldset class="avail">
+      <legend>When you are on call</legend>
+      <label><input type="checkbox" id="av-onsite" checked> I can show up in person</label>
+      <label><input type="checkbox" id="av-line" checked> I can take the line from anywhere</label>
+      <label>How far you will travel
+        <select id="av-radius">
+          <option value="2">2 km</option>
+          <option value="5" selected>5 km</option>
+          <option value="10">10 km</option>
+        </select>
+      </label>
+    </fieldset>
+    <p class="fineprint">On call means: if a press lands near you, your phone wakes up and you get the first say. Declining costs nothing. Silence costs the caller time, so we count it.</p>
+  </div>
+  <p class="quiet-links"><a href="#/sos">I need the button instead</a> · <a href="#/admin">The board</a></p>
+</section>
+
+<!-- ============ 10 · RESPONDER: INCOMING + EN ROUTE ============ -->
+<section class="screen" id="s-incoming" data-screen="incoming" aria-labelledby="h-inc" hidden>
+  <h1 id="h-inc">Somebody pressed it</h1>
+  <div class="incoming-card">
+    <p class="inc-meta">0.8 km from you · pressed <span id="inc-ago">just now</span></p>
+    <p class="inc-what">A landlord is in the hallway with a clipboard and a story. The caller asked for a person in the room, not a voice on the phone.</p>
+    <p class="inc-mode">They picked: <strong>let them speak for me</strong>. Recording consent is on. The log is already running.</p>
+    <div class="inc-actions">
+      <button class="btn btn-pop big" id="btn-accept-inc" type="button">I am going</button>
+      <button class="btn btn-ghost" id="btn-decline-inc" type="button">I cannot. Pass it on</button>
+    </div>
+    <p class="fineprint">Passing it on is honest. It goes to the next person close, then the map widens. Nobody gets a mark for a real no.</p>
+  </div>
+</section>
+
+<section class="screen" id="s-enroute" data-screen="enroute" aria-labelledby="h-route" hidden>
+  <h1 id="h-route">You are the coat, already on</h1>
+  <p class="route-status" role="status" aria-live="polite" id="route-status">Walking. About 4 minutes out.</p>
+  <div class="mapbox">
+    <svg id="route-map" viewBox="0 0 320 180" role="img" aria-label="A simple map drawing: your route along two streets to the caller's door."></svg>
+    <p class="map-caption">Speaker on when you get close, so the room hears company arriving.</p>
+  </div>
+  <div class="arrival-check">
+    <h2>At the door</h2>
+    <p>You say the word first: <strong>lantern</strong>.<br>
+    Their word back: <strong>porch</strong>.<br>
+    No match, no door. Simple as that.</p>
+    <label for="route-input">Type the word they said back</label>
+    <input id="route-input" autocomplete="off" autocapitalize="none">
+    <button class="btn btn-pop" id="btn-route-arrive" type="button">We match. I am in</button>
+    <p class="pin-error" id="route-error" role="alert" hidden>Not the word. Stay outside and say yours again.</p>
+    <p class="route-done" id="route-done" role="status" hidden>You are in the room. That is the whole job starting. The log has the time on it.</p>
+  </div>
+</section>
+
+<!-- ============ 11 · ADMIN: LIVE BOARD ============ -->
+<section class="screen" id="s-admin" data-screen="admin" aria-labelledby="h-admin" hidden>
+  <h1 id="h-admin">The board</h1>
+  <p>Every live session, one line each. If it is not on this board, it is not happening.</p>
+  <div class="board" id="board" role="table" aria-label="Live sessions">
+    <div class="board-row board-head" role="row">
+      <span role="columnheader">Session</span><span role="columnheader">Tier</span><span role="columnheader">Person</span><span role="columnheader">State</span><span role="columnheader">Elapsed</span>
+    </div>
+  </div>
+  <p class="quiet-links"><a href="#/review">Cried Wolf review queue</a> · <a href="#/sos">The button</a></p>
+</section>
+
+<!-- ============ 12 · ADMIN: CRIED WOLF REVIEW ============ -->
+<section class="screen" id="s-review" data-screen="review" aria-labelledby="h-review" hidden>
+  <h1 id="h-review">Belief first. Sorting later. This is the later.</h1>
+  <p>Every case here gets a conversation before it gets a consequence. The strongest tool on this page is a phone call between adults.</p>
+  <div id="review-list"></div>
+  <p class="quiet-links"><a href="#/criedwolf">What we promised users</a> · <a href="#/admin">Back to the board</a></p>
+</section>
+
+</main>
+
+<!-- ============ ALWAYS-VISIBLE 911 / 988 STRIP ============ -->
+<footer class="safety-strip" aria-label="Emergency numbers, always here">
+  <p>
+    <strong>Dying, bleeding, trapped, hurt in the next few minutes?</strong>
+    <a class="strip-911" href="tel:911">Call 911. Now.</a>
+    <span class="strip-sep" aria-hidden="true">·</span>
+    <strong>The danger is inside your own head and getting louder?</strong>
+    <a href="tel:988">Call or text 988</a> — Canada and the US.
+  </p>
+  <p class="strip-note">We are for the moment before, during, and after the system gets its boots on. If this is the boots moment, use the boots number.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
