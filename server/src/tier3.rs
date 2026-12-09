@@ -117,7 +117,7 @@ mod tests {
         assert!(reply.contains("paging a human"));
         // the fake transport saw the fast mid-tier live model, not frontier
         let calls = transport.calls.lock().unwrap();
-        assert!(calls.iter().all(|(model, _)| model.contains("qwen3-30b-class")));
+        assert!(calls.iter().all(|(model, _)| model == "@cf/qwen/qwen3.8-27b"));
         drop(calls);
 
         // human accept hands over inside the same session

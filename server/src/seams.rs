@@ -206,17 +206,27 @@ coach non-violent communication, and never give legal advice beyond general info
 
 /// PRIMARY inference route (operator order): Cloudflare Workers AI,
 /// OpenAI-compatible chat endpoint shape, open-weight models.
-/// Live loop = fast mid-tier model (Qwen3-30B class); frontier models
-/// are reserved for non-live work because of the 20 RPM frontier cap.
-/// Time-to-first-token under load is UNVERIFIED until a live load test
-/// (see LANE-REPORT) — nothing here claims phone latency is proven.
+/// Live loop = fast mid-tier model; frontier models are reserved for
+/// non-live work because of the 20 RPM frontier cap.
+///
+/// LIVE-VERIFIED 2026-12-09 (WORKERS-AI-LIVE-RECEIPT.md): the route is
+/// live end-to-end on the operator's account. The originally assumed
+/// `@cf/qwen/qwen3-30b-a3b-instruct` does NOT exist in the catalogue
+/// (344 models) and there is no Kimi; the Qwen3-class mid-tier actually
+/// served is `@cf/qwen/qwen3.8-27b` — pinned below. 10 sequential live
+/// calls: median 2,533 ms total latency, one 16.4 s outlier, ~24–40
+/// neurons/call. Time-to-first-token / streaming is still UNVERIFIED
+/// (non-streamed calls expose no first-token timing) — nothing here
+/// claims phone turn-taking latency is proven.
 pub struct CloudflareWorkersAiTeammate {
     pub account_id: String,
-    /// Fast mid-tier model for the live loop. Pin the exact Workers AI
-    /// model id at integration; the class is Qwen3-30B
-    /// ($0.051/$0.335 per M tokens in/out per the FOSS re-pin).
+    /// Fast mid-tier model for the live loop — exact id as served by
+    /// the account catalogue, verified live 2026-12-09.
     pub live_model: String,
-    /// Frontier model, non-live work only (20 RPM cap).
+    /// Frontier model, non-live work only (20 RPM cap). Verified
+    /// present and callable 2026-12-09. CAUTION: it is a reasoning
+    /// model — at max_tokens 128 it spent the whole budget reasoning
+    /// and emitted NO visible content; callers must budget generously.
     pub frontier_model: String,
     pub limiter: RpmLimiter,
     transport: std::sync::Arc<dyn ChatTransport>,
@@ -226,8 +236,8 @@ impl CloudflareWorkersAiTeammate {
     pub fn new(account_id: String, transport: std::sync::Arc<dyn ChatTransport>) -> Self {
         CloudflareWorkersAiTeammate {
             account_id,
-            live_model: "qwen3-30b-class (fast mid-tier; pin exact @cf model id at integration)".to_string(),
-            frontier_model: "frontier-class (non-live only; pin at integration)".to_string(),
+            live_model: "@cf/qwen/qwen3.8-27b".to_string(),
+            frontier_model: "@cf/zai-org/glm-5.3".to_string(),
             limiter: RpmLimiter::new(20),
             transport,
         }

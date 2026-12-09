@@ -82,3 +82,20 @@ Instances of all four are placed across the Screens page (SOS Button and Safety 
 **Penpot (best-of-class FOSS rival).** Open source (MPL-2.0), self-hostable, no per-seat pricing and no vendor call cap — the file, the server, and the API budget would all be the operator's. Its component and layout model covers the same deliverable shape as this file, and it has an API/plugin ecosystem, though its MCP/agent tooling is younger and thinner than Figma's official server, and there is no Penpot connector in this workspace today: standing it up means self-hosting plus building or vetting an integration before the first screen exists. For a one-file brand-and-screens deliverable, that setup cost lands entirely before any design does.
 
 **Why the operator's choice stands for this build — recorded, not relitigated.** Two reasons, both his. First, the explicit order: he named Figma (and Figma Weave) for this design work, and the tool layer follows the order, not the lane's preference. Second, the login path: his Google sign-in is the key to his whole design stack — it is what connected Magic Patterns (his Spotlight project, "On-Demand Intervention Network," already lives there) and it is what made the Figma connection a `whoami` call instead of a procurement. The honest cost of the choice is also on the record above: a Starter-plan allowance that ran out one fix early. If the design programme grows past occasional files, the two live options are upgrading the Figma plan or revisiting a self-hosted Penpot with a real connector — that decision is the operator's, and this lane does not pre-make it.
+
+---
+
+## ADDENDUM — Lane E retry, 2026-12-09
+
+A retry lane re-attempted the one pending cosmetic fix specified above, unchanged and with no other edits in scope:
+
+- Clear `fills` on the `Live Header` and `Mode Chips` containers inside **Screen / Live Session** (`1:174`) and on the `Amount Chips` container inside **Screen / End of Call + Pay What You Could** (`1:204`).
+- Add a 1.5px Forest Ink (`#0B2921`) stroke to the **Chip / Warm Cream** rectangle on the Brand page.
+
+**Result: NOT applied — the Starter-plan MCP call limit still blocks the file-content tools.** The single `use_figma` write call carrying the fix was rejected before executing, with this error returned verbatim:
+
+> "You've reached the Figma MCP tool call limit on the Starter plan. Upgrade your plan for more tool calls: https://www.figma.com/files/team/1690978772516854037/all-projects?upgrade=mcp_rate_limit_paywall Use the whoami tool for more plan details. Learn more: https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/"
+
+The two nice-to-have `get_screenshot` retries for **Screen / Dispatch Ladder** (`1:121`) and **Screen / Match Card** (`1:149`) were attempted afterwards and returned the identical error verbatim, so those two screens remain verified structurally only. Connector-level calls that do not touch file content (`figma status`, `figma list-tools`, `get_figma_skill` for the mandated `figma-use` and `figma-generate-design` guides) still answered normally during this retry; only the file-content tools (`use_figma`, `get_screenshot`) are capped.
+
+**What remains:** exactly the same three-container fill clear and the one swatch-chip stroke listed above — nothing else. Because the write was rejected before execution (the same failure mode as the original lane's final call), no partial change landed and no read-back verification was possible. The fix can be applied as-is in one `use_figma` call whenever the account's MCP allowance resets or the plan is upgraded; no re-scoping or new design decisions are needed.

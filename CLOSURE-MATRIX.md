@@ -11,7 +11,7 @@ tests or live checks) / UNKNOWN (not yet evidenced). Built 2026-12-08/09.
 | 3 | Realtime + can't-talk channel | WebSocket endpoint, heartbeat, 3,300s cap inside Cloud Run's 3,600s, reissue + last_seq resume | Live-server WebSocket integration test | TEST-VERIFIED |
 | 4 | Voice media (WebRTC/SIP) | str0m/FreeSWITCH/VoIP.ms seams + Tier 3 session logic | Fakes tested; no live call placed | Seam IMPLEMENTED — live media UNKNOWN |
 | 5 | Speech (STT/TTS) | faster-whisper / Kokoro seams | Interfaces + fakes only | UNKNOWN live |
-| 6 | AI teammate (Tier 3) | Workers AI adapter seam, fast mid-tier pin, 20 RPM reject-if-busy limiter; discloses itself, pages humans, hands over | Tier 3 logic tests with fakes | Logic TEST-VERIFIED — live Workers AI call + TTFT under load UNKNOWN (no latency SLA exists; load test owed) |
+| 6 | AI teammate (Tier 3) | Workers AI adapter seam, 20 RPM reject-if-busy limiter; discloses itself, pages humans, hands over | Tier 3 logic tests with fakes; LIVE route verified 2026-12-09 (`WORKERS-AI-LIVE-RECEIPT.md`): assumed model id did not exist — live pin corrected to `@cf/qwen/qwen3.8-27b`, frontier `@cf/zai-org/glm-5.3`; 10 live calls median 2,533 ms, one 16.4 s outlier | Logic TEST-VERIFIED; provider route LIVE-VERIFIED end-to-end — TTFT/streaming + latency under concurrent load still UNKNOWN; the Rust adapter itself has not yet made the call (connector did) |
 | 7 | Witness log | Append-only store + export endpoint; migration revokes UPDATE/DELETE from app role | Backend tests | TEST-VERIFIED (in-memory) — Postgres grant enforcement UNKNOWN (not run) |
 | 8 | Pay-what-you-could | Checkout seam; Closed-session-only rule in code (409) + Postgres trigger | Backend tests | TEST-VERIFIED with fake — live Stripe UNKNOWN |
 | 9 | Admin + Cried Wolf review | Backend queues; PWA windows 11–12 | Backend tests; PWA receipt | TEST-VERIFIED |
@@ -28,7 +28,9 @@ tests or live checks) / UNKNOWN (not yet evidenced). Built 2026-12-08/09.
 ## What "stood up" honestly means tonight
 The repo builds and tests green offline (26/26, re-run independently by the
 coordinator), the PWA runs end-to-end in a browser, and both design tools hold
-finished, verified artifacts. Nothing has run against live Postgres, live
-Stripe, live Workers AI, live telephony, or a live World ID verify — each is
+finished, verified artifacts. Since the first writing (2026-12-09): the
+Workers AI route ran LIVE (row 6) and business mail stood up on Cloudflare,
+off Google (DECISIONS.md + `MAIL-STANDUP-RECEIPT.md`). Still never run: live
+Postgres, live Stripe, live telephony, a live World ID verify — each stays
 labelled UNKNOWN above rather than dressed as done. The standup order in
 SPEC v2 §9 is the path from here to production.
