@@ -1,0 +1,16 @@
+RUN RECEIPT — Spotlight PWA, plain static server, no build step
+Server: python3 -m http.server 8410 (cwd: web/)
+Date: 2026-12-09T06:32:48Z
+
+index.html                   200 23518 bytes
+styles.css                   200 11773 bytes
+app.js                       200 24162 bytes
+sw.js                        200 1191 bytes
+manifest.webmanifest         200 402 bytes
+icon.svg                     200 300 bytes
+img/mara.webp                200 422790 bytes
+img/devon.webp               200 431970 bytes
+img/victory.webp             200 385088 bytes
+img/two-of-us.webp           200 488482 bytes
+
+Root / : 200
