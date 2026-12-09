@@ -89,3 +89,47 @@ maroonedpilot@gmail.com to the `spotlight-mail` Worker (actions verified by
 read-back; rules renamed accordingly). No rule on the zone forwards to Gmail
 anymore. (A pre-existing `info@` rule points at a separate estate worker,
 `cutecity-email-forwarder` — untouched, not part of this standup.)
+
+## Brevo sending — prep (2026-12-09)
+
+Outbound sending for admin@cutecity.cc will go through Brevo (free tier);
+the account itself is being created by the operator. Everything preparable
+before the API key exists is done:
+
+- **SPF** updated: `v=spf1 include:_spf.mx.cloudflare.net include:spf.brevo.com ~all`
+  (Cloudflare routing + Brevo both authorized senders).
+- **DMARC** added: `_dmarc.cutecity.cc` → `v=DMARC1; p=none; rua=mailto:abuse@cutecity.cc`
+  (monitor-only to start; tighten after sending is proven).
+- **Send seam deployed** on the `spotlight-mail` Worker (2026-12-09T08:23Z):
+  `POST /send` with header `x-send-key`, JSON body `{to, subject, text, html?}`;
+  sender fixed as admin@cutecity.cc ("Spotlight"). The Worker calls Brevo's
+  HTTP API (`POST https://api.brevo.com/v3/smtp/email`, `api-key` header) —
+  chosen over SMTP relay on port 2525 because Workers have no clean SMTP
+  client; the HTTP API is a single POST and returns a messageId. Until both
+  secrets exist the endpoint answers 503
+  `{"error":"sending not configured: secrets pending"}`; wrong key → 403;
+  Brevo errors are returned verbatim (502 with the upstream body).
+  The inbound `email()` handler is unchanged — raw mail still lands in D1.
+- **HTTP reachability UNVERIFIED:** the Worker's workers.dev subdomain is
+  disabled, so the 503 seam proof could not be exercised over HTTP. An
+  attempt to enable the subdomain route timed out awaiting approval and was
+  not performed. Enabling `spotlight-mail.cutecity.workers.dev` (or adding a
+  custom route) is required before the seam can be called; the endpoint is
+  key-gated once secrets are set and inert (503) until then.
+
+### Pending, in order
+1. Operator finishes Brevo account creation (admin@cutecity.cc).
+2. Brevo API key arrives via secure entry → set Worker secrets
+   `BREVO_API_KEY` and a freshly generated `MAIL_SEND_KEY`
+   (PUT /accounts/{acct}/workers/scripts/spotlight-mail/secrets).
+3. DKIM records added from the exact values Brevo issues for cutecity.cc —
+   never invented, copied from Brevo's domain-authentication screen.
+4. Enable the workers.dev route (or custom route) and exercise the seam:
+   POST /send → Brevo messageId → delivery evidence recorded in the
+   closure matrix. Only then is "sending live" a proven claim.
+
+### Honesty note — reading mail in a client
+Once wired, a mail client (e.g. FairEmail) can SEND as admin@cutecity.cc
+through Brevo's SMTP relay. READING this mailbox in a client still needs an
+IMAP layer — a bridge or the Stalwart endgame — which does not exist yet.
+Today the mailbox is read via D1 queries through the Cloudflare API.
