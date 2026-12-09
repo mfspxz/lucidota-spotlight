@@ -1,0 +1,63 @@
+SPOTLIGHT-API TEST RECEIPT — Lane A
+date: 2026-12-09T06:44:37Z
+toolchain: rustc 1.99.0 (b940084d7 2026-09-28) (SPEC-V2 pins Rust 1.100.1; installed toolchain is 1.99.0 and cannot be fetched offline — deviation disclosed in LANE-REPORT.md)
+command: cargo test --offline
+exit_code: 0
+totals: 26 passed, 0 failed (23 unit + 2 HTTP integration + 1 WebSocket integration)
+---- full output ----
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.26s
+     Running unittests src/lib.rs (/home/hatch/workspace/spotlight/.cargo-tmp/target/debug/deps/spotlight_api-91d136e753e894a2)
+
+running 23 tests
+test dispatch::tests::nobody_in_radius_escalates_to_global_immediately ... ok
+test auth::tests::logto_shaped_test_signer_round_trip ... ok
+test auth::tests::session_token_round_trip ... ok
+test dispatch::tests::offer_expiry_falls_through_tiers_to_ai_and_handover ... ok
+test auth::tests::expired_and_forged_tokens_rejected ... ok
+test dispatch::tests::tier1_offer_accept_live_close_happy_path ... ok
+test geo::tests::vancouver_to_burnaby_about_10_8_km ... ok
+test dispatch::tests::wrong_responder_cannot_accept ... ok
+test geo::tests::zero_distance_to_self ... ok
+test dispatch::tests::tier2_offer_expires_to_ai_when_global_responder_never_accepts ... ok
+test identity::tests::did_key_round_trip ... ok
+test identity::tests::passkey_recovery_rotates_did_and_revokes_old_key ... ok
+test payments::tests::payment_refused_until_session_closes_then_created ... ok
+test payments::tests::zero_amount_and_missing_session_rejected ... ok
+test seams::tests::fake_speech_round_trip ... ok
+test seams::tests::workers_ai_limiter_rejects_when_busy ... ok
+test store::tests::claim_skips_leased_rows_and_never_double_claims ... ok
+test store::tests::radius_matching_nearest_first_and_filtered ... ok
+test store::tests::witness_log_is_append_ordered ... ok
+test tier3::tests::ai_holds_line_pages_humans_and_hands_over ... ok
+test identity::tests::personhood_nullifier_replay_rejected ... ok
+test identity::tests::signup_is_device_tier_only_and_session_issues_from_did_alone ... ok
+test identity::tests::age_step_up_accepts_three_sources_and_rejects_bad_ones ... ok
+
+test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+     Running unittests src/main.rs (/home/hatch/workspace/spotlight/.cargo-tmp/target/debug/deps/spotlight_api-de3230a721aa6363)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/http_flow.rs (/home/hatch/workspace/spotlight/.cargo-tmp/target/debug/deps/http_flow-065c0c23cdac7ae5)
+
+running 2 tests
+test health_endpoints ... ok
+test full_crisis_flow_over_http ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running tests/ws_flow.rs (/home/hatch/workspace/spotlight/.cargo-tmp/target/debug/deps/ws_flow-5faf45ea7ac7473a)
+
+running 1 test
+test websocket_text_channel_and_resume_replay ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+   Doc-tests spotlight_api
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
