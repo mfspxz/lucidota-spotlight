@@ -140,3 +140,18 @@ spotlight-mail.cutecity.workers.dev). Seam proof: POST /send with no key
 returned HTTP 503 {"error":"sending not configured: secrets pending"} —
 exactly as designed. The endpoint is live and correctly refusing until
 BREVO_API_KEY + MAIL_SEND_KEY secrets are set.
+
+### Brevo key wired + first test send — 2026-12-09
+Operator supplied the Brevo API key in chat (single-use; stored only as the
+Worker secret BREVO_API_KEY, never in files or git). MAIL_SEND_KEY generated
+and set as a Worker secret; the key itself lives at
+~/workspace/keys/spotlight-mail/send-key (0600).
+Test send POST /send -> Brevo 201 + messageId. Brevo's event log then shows
+the send REJECTED, verbatim: "Sending has been rejected because the sender
+you used admin@cutecity.cc is not valid. Validate your sender or
+authenticate your domain." The API key is send-scoped only (sender/account
+endpoints return permission_denied), so validation is a dashboard step for
+the operator: validate admin@cutecity.cc as a sender (confirmation mail
+lands in this mailbox) or authenticate the domain (preferred — also yields
+the DKIM records to add to Cloudflare DNS). Wiring is complete; delivery is
+gated on that one Brevo-side validation.
