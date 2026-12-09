@@ -1,0 +1,34 @@
+# Spotlight — Closure Matrix
+
+Every capability in the v2 spec, mapped to its implementation and its evidence.
+States are ternary-honest: PROVEN / TEST-VERIFIED (code paths exercised by
+tests or live checks) / UNKNOWN (not yet evidenced). Built 2026-12-08/09.
+
+| # | Capability | Implementation | Evidence | State |
+|---|---|---|---|---|
+| 1 | One-button signup (DID) | PWA window 0: real WebCrypto keypair → genuine did:key; backend identity module: challenge sessions, synced-passkey recovery, step-up attestations | Lane A tests (challenge round-trip, recovery revokes old DID, nullifier replay rejected); Lane B report | TEST-VERIFIED — live World ID 4.0 verify call not yet made: UNKNOWN |
+| 2 | Dispatch cascade Tier 1→2→3 | Backend state machine + claim semantics + tier windows; PWA ladder runs live | 26 backend tests incl. cascade; PWA RUN-RECEIPT | TEST-VERIFIED on the in-memory store — Postgres SKIP LOCKED path: migrations written, never run (no Postgres in sandbox): UNKNOWN |
+| 3 | Realtime + can't-talk channel | WebSocket endpoint, heartbeat, 3,300s cap inside Cloud Run's 3,600s, reissue + last_seq resume | Live-server WebSocket integration test | TEST-VERIFIED |
+| 4 | Voice media (WebRTC/SIP) | str0m/FreeSWITCH/VoIP.ms seams + Tier 3 session logic | Fakes tested; no live call placed | Seam IMPLEMENTED — live media UNKNOWN |
+| 5 | Speech (STT/TTS) | faster-whisper / Kokoro seams | Interfaces + fakes only | UNKNOWN live |
+| 6 | AI teammate (Tier 3) | Workers AI adapter seam, fast mid-tier pin, 20 RPM reject-if-busy limiter; discloses itself, pages humans, hands over | Tier 3 logic tests with fakes | Logic TEST-VERIFIED — live Workers AI call + TTFT under load UNKNOWN (no latency SLA exists; load test owed) |
+| 7 | Witness log | Append-only store + export endpoint; migration revokes UPDATE/DELETE from app role | Backend tests | TEST-VERIFIED (in-memory) — Postgres grant enforcement UNKNOWN (not run) |
+| 8 | Pay-what-you-could | Checkout seam; Closed-session-only rule in code (409) + Postgres trigger | Backend tests | TEST-VERIFIED with fake — live Stripe UNKNOWN |
+| 9 | Admin + Cried Wolf review | Backend queues; PWA windows 11–12 | Backend tests; PWA receipt | TEST-VERIFIED |
+| 10 | Responder flow | PWA windows 9–10 (on-call, incoming, en route, arrival word) | PWA RUN-RECEIPT | TEST-VERIFIED (simulated) |
+| 11 | Client PWA (all 13 windows) | web/ — vanilla, offline-capable, WCAG 2.2 AA contrast computed | RUN-RECEIPT (all files 200), LANE-REPORT audits | TEST-VERIFIED — screen-reader + low-end-device passes not possible in this environment: UNKNOWN |
+| 12 | Design system (Magic Patterns) | MagicOS prototype: SOS, Dispatch, Live Session, Landing, After the Call — playable end-to-end | Thread fc2dcd06 done; `check` type-checked cleanly; live preview screenshot taken | PROVEN as a design artifact |
+| 13 | Design system (Figma) | "Spotlight — Brand & Screens": brand page, 5 screens, 4 components, tokens | Lane C report, connector read-backs | PROVEN with one residue: 3 containers carry white default fills + 1 swatch lacks an outline — fix is one call, blocked by the Starter plan's MCP call cap |
+| 14 | Brand voice | Brand High Signal deck verbatim in PWA, Figma, MagicOS | Lane B copy audit; deck grep checks | PROVEN |
+| 15 | Generated imagery | 3 campaign photos + 4 intervenor portraits, in repo assets/ and placed in Figma/PWA | Files on disk; Figma upload read-backs | PROVEN |
+| 16 | Compliance positions (Quebec/French, privacy, telecom, titles) | Researched and specced (SPEC v1/v2) | Research reports | SPECIFIED — founder decisions still open (Quebec in/out, minors, employment shape): UNKNOWN |
+| 17 | Scaling ladder 100→100k | Spec v2 ladder; rung-1 shape (monolith + Postgres design) built | Spec | SPECIFIED — load evidence UNKNOWN |
+| 18 | Ops (errors, uptime, metrics) | Sentry-protocol seam in code aimed at GlitchTip; Uptime Kuma/Prometheus specced | Backend tests for the seam | Seam TEST-VERIFIED — ops services not yet stood up: UNKNOWN |
+
+## What "stood up" honestly means tonight
+The repo builds and tests green offline (26/26, re-run independently by the
+coordinator), the PWA runs end-to-end in a browser, and both design tools hold
+finished, verified artifacts. Nothing has run against live Postgres, live
+Stripe, live Workers AI, live telephony, or a live World ID verify — each is
+labelled UNKNOWN above rather than dressed as done. The standup order in
+SPEC v2 §9 is the path from here to production.
