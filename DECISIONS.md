@@ -53,3 +53,37 @@ Rust/axum monolith · Postgres 18 + PostGIS · str0m WebRTC · FreeSWITCH + VoIP
 trunk · faster-whisper STT · Kokoro TTS (Piper rejected on licence) · Uptime Kuma ·
 Prometheus/Grafana/Loki · primary region northamerica-northeast2 (Toronto),
 DR northamerica-northeast1 (Montréal).
+
+## Addendum — 2026-12-09 (operator questions: worker scheduling, routing)
+
+### Worker scheduling: compose the operator's own Shift Scheduler
+The rota layer is the estate's existing Shift Scheduler
+(`~/workspace/full-send/projects/shift-scheduler/app/` — std-only Rust
+workspace: scheduler-core, conflict-detector, optimizer, workload-balancer,
+adaptation-tracker; 18 tests). Division of labour: Shift Scheduler owns
+PLANNED availability — intervener windows, conflict rules, fairness across
+the pool, and coverage-gap detection. The dispatch state machine owns LIVE
+matching. The join is the point: an unfillable slot (the optimizer reports
+it, never fakes it — `unfillable_slot_is_reported_not_faked`) is precisely
+the signal that Tier 2/3 must be armed for that window.
+
+Head-to-head: **GoAlert** (Apache-2.0, the best-of-class FOSS on-call
+rotation/escalation service) loses — a whole separate service duplicating
+escalation logic the dispatch core already owns, and its model is pager
+rotations, not availability windows feeding geo dispatch. **Cal.com** is
+appointment booking — wrong shape. **Grafana OnCall OSS** is archived —
+dated, barred. One canonical implementation: his scheduler, composed.
+
+### Routing: OpenStreetMap + Valhalla + PMTiles/MapLibre + Photon
+- **Engine: Valhalla** — matrix ETA to rank interveners, isochrones for
+  coverage zones, dynamic costing for foot/bike/car (interveners rolling
+  up by bike is a real Vancouver mode). **OSRM** is the simpler pure-driving
+  rival and loses on matrix/isochrone/multimodal.
+- **Tiles: Protomaps PMTiles on Cloudflare R2 + MapLibre GL** — no tile
+  server to run; fits the Cloudflare lean.
+- **Geocoding: Photon**, self-hosted.
+- Google Maps stays barred: proprietary, per-call pricing, and crisis
+  location data flowing to Google.
+- ODIN (the operator's own odin-coombs project): if any of it is reusable
+  for the map layer it gets evaluated like everything else — best-of-class
+  or it doesn't ship. Not yet evaluated; UNKNOWN.
