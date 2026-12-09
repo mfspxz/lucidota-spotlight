@@ -84,6 +84,15 @@ dated, barred. One canonical implementation: his scheduler, composed.
 - **Geocoding: Photon**, self-hosted.
 - Google Maps stays barred: proprietary, per-call pricing, and crisis
   location data flowing to Google.
-- ODIN (the operator's own odin-coombs project): if any of it is reusable
-  for the map layer it gets evaluated like everything else — best-of-class
-  or it doesn't ship. Not yet evaluated; UNKNOWN.
+- ODIN (the operator's own map/GPS estate work): the ODIN C2 console is a
+  live GPS position map for Fourthwheel (web page + Cloudflare Worker),
+  with an ODIN tactical map, a Shambhala fleet-ops feature list, the
+  odin-coombs map atlas (Rust over his GIS crates), and `~/workspace/odin-map`
+  (verified present). The reusable piece for Spotlight is the C2 console's
+  live-position-on-Cloudflare shape — intervener tracking on the same
+  Worker-based pattern, no new service. Head-to-head: **Traccar** is the
+  best-of-class FOSS GPS tracker and loses here — a Java server with a
+  hardware-tracker protocol zoo, aimed at vehicle fleets; Spotlight needs
+  phone positions on the existing Cloudflare lean. Pattern adopted;
+  code-level reuse pending inspection of the C2 console source. The routing
+  verdict above stands regardless.

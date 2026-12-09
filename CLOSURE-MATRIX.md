@@ -25,7 +25,7 @@ tests or live checks) / UNKNOWN (not yet evidenced). Built 2026-12-08/09.
 | 17 | Scaling ladder 100→100k | Spec v2 ladder; rung-1 shape (monolith + Postgres design) built | Spec | SPECIFIED — load evidence UNKNOWN |
 | 18 | Ops (errors, uptime, metrics) | Sentry-protocol seam in code aimed at GlitchTip; Uptime Kuma/Prometheus specced | Backend tests for the seam | Seam TEST-VERIFIED — ops services not yet stood up: UNKNOWN |
 | 19 | Worker scheduling (rota) | Operator's own Shift Scheduler composed (scheduler-core, conflict-detector, optimizer, workload-balancer, adaptation-tracker — DECISIONS addendum 2026-12-09); planned availability feeds the live dispatch core; unfillable slots arm Tier 2/3 | Scheduler workspace exists, 18 tests incl. `unfillable_slot_is_reported_not_faked` | DECIDED + component verified in isolation — composition into Spotlight not yet built: UNKNOWN |
-| 20 | Routing & maps | OSM data; Valhalla engine (matrix ETA, isochrones, foot/bike/car costing); PMTiles on R2 + MapLibre GL; Photon geocoding (DECISIONS addendum 2026-12-09) | Decision record with head-to-head (OSRM, GoAlert, Cal.com) | SPECIFIED — no routing service stood up yet; ODIN reuse unevaluated: UNKNOWN |
+| 20 | Routing & maps | OSM data; Valhalla engine (matrix ETA, isochrones, foot/bike/car costing); PMTiles on R2 + MapLibre GL; Photon geocoding (DECISIONS addendum 2026-12-09) | Decision record with head-to-head (OSRM, GoAlert, Cal.com, Traccar) | SPECIFIED — no routing service stood up yet; ODIN live-position pattern adopted for intervener tracking, code reuse pending inspection: UNKNOWN |
 
 ## What "stood up" honestly means tonight
 The repo builds and tests green offline (26/26, re-run independently by the
