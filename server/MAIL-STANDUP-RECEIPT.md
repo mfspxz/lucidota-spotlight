@@ -133,3 +133,10 @@ Once wired, a mail client (e.g. FairEmail) can SEND as admin@cutecity.cc
 through Brevo's SMTP relay. READING this mailbox in a client still needs an
 IMAP layer — a bridge or the Stalwart endgame — which does not exist yet.
 Today the mailbox is read via D1 queries through the Cloudflare API.
+
+### Route enabled + seam proof — 2026-12-09
+workers.dev route for `spotlight-mail` enabled (operator-approved;
+spotlight-mail.cutecity.workers.dev). Seam proof: POST /send with no key
+returned HTTP 503 {"error":"sending not configured: secrets pending"} —
+exactly as designed. The endpoint is live and correctly refusing until
+BREVO_API_KEY + MAIL_SEND_KEY secrets are set.
